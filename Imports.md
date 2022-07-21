@@ -15,7 +15,7 @@ So you can create different files for different themes.
 You still can use variables inside your file, every variable like `<name>` or `<vars` still can be used. To this allows you to do even more stuff:
 ```python
 # Insides of the imported file
-theme = <name>
+theme = "<name>"
 
 if theme == "dark": print("It's a dark theme!")
 if theme == "light": print("Meh...")
