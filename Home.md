@@ -1,4 +1,5 @@
-Themer allows you to fastly swap themes for your environment by managing all configuration files you specify in Themer's config.
+Themer allows you to fastly swap variables in configurations by managing all files you specify in Themer's config.  
+You can update all colors inside your DE with single command, isn't this awesome?
 
 ## How it works?
 
@@ -14,9 +15,12 @@ Themer configuration contains 2 main parts: `themes` and `files`.
 
 In order to manage different file types Themer needs to know **where** and **how** it should put variable inside of your configs, let's see how you tell Themer everything it needs.
 
+### Disclaimer
+Reading this documentation, you'll often see word `colors` used to represents variables inside theme. It's just how it started. Actually, Themer allows to do more than just listing theme colors as variables, you can inject fully functional peices of code dynamically by importing files for your blocks (you'll understand what it is if you'll read the rest) and many more! 
+
 ## Configuration
 
-The first place you should check after installing Themer is `\~/.config/themer`. You will find `config.yml` file, this is the Themer's config.
+The first place you should check after installing Themer is `~/.config/themer`. You will find `config.yml` file, this is the Themer's config.
 
 #### Themes config
 
@@ -57,7 +61,7 @@ This is fair, so you've got to help themer a bit. Firstly, you need to put somew
 > **Note**: comment symbol may differ from file to file.\
 > For example, for ini files it would be `;` instead of `#`
 
-This 2 lines are called `Themer Block` defines where themer will place it's code when you tell it to switch theme.\
+This 2 lines are define `Themer Block` and they tell where Themer will place it's code when you tell it to switch theme.\
 When theme changes, Themer swaps this block with set of variables that are defined inside theme. For theme `dark` Themer Block would look like this:
 
 ```
@@ -73,17 +77,18 @@ Now we need to register a file inside of themer `files` block. Here's the schema
 files:
   file_name:
     path: "/path/to/file" # required
-    comment: "#" # required
+    comment: "#" # default value, may be omitted
     ignore: [] # optional
-    format: "<key> = <value>" # default, may be omitted
-    custom: "custom block"
+    only: [] # optional
+    format: "<key> = <value>" # default value, may be omitted
+    custom: "custom block" # optional
 ```
 
 Let's discuss all of the fields:
 
 - `file_name` is an arbitrary name for your file, it may be anything, say `vim` or `i3`
 - `path` is a path to config file with Themer Block inside of it
-- `ignore` defines list of variables from theme that you want to be ignored for this particular file
+- `ignore` and `only` will be discussed a little bit later.
 - `format` defines how variables will be injected inside Themer Block.\
   Default format is `<key> = <value>`. You may need to change this quite often, so here's an example how format would look for i3 config:
 
@@ -91,9 +96,14 @@ Let's discuss all of the fields:
 format: "set $<key> <value>"
 ```
 
-- `custom` will be discussed litle bit later
+- `custom` is discussed in it's own chapter, but basically it allows you to override default Themer block with your code
 
-### Extra: reloading your configs on the fly
+### `ignore` and `only`
+`only` and `ignore` allow you to change the way how variables are inserted in Themer block. As you may guess, `ignore` ignores varibles from the list, so if you put `ignore: ["foreground"]` inside your config, variable `foreground` will be omitted.
+`only` works exactly the oppossite, it leaves only listed values
+> *Note*: `only` has more priority than `ignore`, so if you use them both inside your config, be aware that `ignore` is, ironically, ignored
+
+### Extra: reloading your environment on the fly
 
 Besides `files` and `themes` configs, you can set a string to `reload` varible like this:
 
