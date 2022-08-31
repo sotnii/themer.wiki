@@ -16,7 +16,8 @@ Themer configuration contains 2 main parts: `themes` and `files`.
 In order to manage different file types Themer needs to know **where** and **how** it should put variable inside of your configs, let's see how you tell Themer everything it needs.
 
 ### Disclaimer
-Reading this documentation, you'll often see word `colors` used to represents variables inside theme. It's just how it started. Actually, Themer allows to do more than just listing theme colors as variables, you can inject fully functional peices of code dynamically by importing files for your blocks (you'll understand what it is if you'll read the rest) and many more! 
+- Reading this documentation, you'll often see word `colors` used to represents variables inside theme. It's just how it started. Actually, Themer allows to do more than just listing theme colors as variables, you can inject fully functional peices of code dynamically by importing files for your blocks (you'll understand what it is if you'll read the rest) and many more! 
+- Besides reading this Wiki, you may find easier to just read the config. If you've already installed a Themer, you can find an example config at `~/.config/themer/config.yml`
 
 ## Configuration
 
@@ -78,6 +79,7 @@ files:
   file_name:
     path: "/path/to/file" # required
     comment: "#" # default value, may be omitted
+    closing_comment: ""
     ignore: [] # optional
     only: [] # optional
     format: "<key> = <value>" # default value, may be omitted
@@ -85,6 +87,14 @@ files:
 ```
 
 Let's discuss all of the fields:
+- `comment` is a sequence for a single line comment (so Themer can surround blocks of code with comments it can parse)
+- `closing_comment` is an optional value for file formats like `css` when it's required to have a sequence that ends comment: `/* a comment */`  
+  Example css setup:  
+```yaml
+css:
+  comment: "/*"
+  closing_comment: "*/"
+```
 
 - `file_name` is an arbitrary name for your file, it may be anything, say `vim` or `i3`
 - `path` is a path to config file with Themer Block inside of it
@@ -129,7 +139,8 @@ err nvim (~/.config/nvim/init.vim) [No THEMER block found.]
 
 - When everything is green, you can try to set your theme. Remember `dark` theme we created? Set it with `themer set dark`
 
-Now your good to go! Additional resources:
+# Additional resources:
+Now, when you have a decent understanding what's going on, you can check additional resources:
 
 - [Custom Themer block](Custom-Themer-block)
 - [Command line reference](Command-line-reference)
