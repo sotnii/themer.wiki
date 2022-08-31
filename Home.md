@@ -142,6 +142,6 @@ err nvim (~/.config/nvim/init.vim) [No THEMER block found.]
 # Additional resources:
 Now, when you have a decent understanding what's going on, you can check additional resources:
 
-- [Multiple block inside of a single file](Multiple-blocks-inside-a-single-file)
+- [Multiple block inside of a single file](Multiple-blocks-inside-of-a-single-file)
 - [Custom Themer block](Custom-Themer-block)
 - [Command line reference](Command-line-reference)
