@@ -3,8 +3,8 @@ Themer file config supports 2 modes:
 - Multiple blocks
 
 # Single block
-Single block mode allows just one block inside your configuration file. Since most of the time you'll have just a set of variables inside your themer block, this is the most common mode. 
-Setup process of this mode is discussed in Themer's [Wiki Home](Home)
+Single block mode allows you to have just one block inside your configuration file. Since most of the time you'll have just a set of variables inside your themer block, this is the most common mode. 
+This mode is used for the default setup shown in Themer's [Wiki Home](Home)
 
 # Multiple blocks
 To setup a multiple blocks inside your config files, you firstly need to refactor Themer's `config.yaml`:
