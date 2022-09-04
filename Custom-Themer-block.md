@@ -30,7 +30,7 @@ As you can see, you can use some variables inside of `custom` block:
 
 * `<name>` contains a name for the current theme you've defined inside `themes` block.
 * `<vars>` is a default themer block that would've injected without custom block, it's built based on the `format` setting
-* `<var>`, where `var` is anything will map to variable inside theme. It's not like `<vars>`, you'll just get a value from this call
+* `<var>`, where `var` is anything that map to variable inside theme (e.g. <background>). It's not like `<vars>`, you'll just get a value from this call
 * Import allows you to inject other files inside your custom block. Read more about this [here](Imports)
 
 # Some notes
