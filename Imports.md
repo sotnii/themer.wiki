@@ -7,7 +7,7 @@ To import a file you do this:
 ```
 Pretty straight forward, isn't it? But the cool part is you can use variables inside import paths:
 ```
-<import /path/to/theme-<name>
+<import /path/to/theme-<name>>
 ```
 So you can create different files for different themes.
 
